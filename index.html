@@ -71,7 +71,37 @@ button{font-weight:600}
 .rc{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:var(--bg);margin-top:8px;cursor:pointer;border:1px solid transparent}.rc:active{border-color:var(--acc)}
 .rc.auto{border-left:4px solid #f2a900}.rd{min-width:64px;font-weight:700;font-size:13px}.rm{flex:1;min-width:0}.rt{font:13px ui-monospace,Consolas,monospace;color:var(--mut)}.ra{display:flex;gap:6px}
 .bl{position:absolute;top:3px;transform:translateX(-50%);font:800 11px system-ui;white-space:nowrap;color:var(--fg)}.bl.c{top:14px;font-size:13px;letter-spacing:1px}
-</style></head><body><header class="hero"><div class="hero-in"><div class="brand"><span class="logo">ONCF</span><span class="tag">Office National des Chemins de Fer</span></div><h1>Graphique hebdomadaire de service</h1><div class="ps">Personnel roulant</div><div class="who" id="who"></div></div><svg class="train" viewBox="0 0 520 96" aria-hidden="true"><path d="M8 22 H410 Q478 22 512 66 L512 74 H8 Z" fill="#fff"/><rect x="8" y="56" width="504" height="9" fill="#f2a900"/><path d="M430 30 H452 Q476 34 492 54 H430 Z" fill="#0a2559"/><rect x="24" y="32" width="34" height="16" rx="3" fill="#0a2559"/><rect x="74" y="32" width="34" height="16" rx="3" fill="#0a2559"/><rect x="124" y="32" width="34" height="16" rx="3" fill="#0a2559"/><rect x="174" y="32" width="34" height="16" rx="3" fill="#0a2559"/><rect x="224" y="32" width="34" height="16" rx="3" fill="#0a2559"/><rect x="274" y="32" width="34" height="16" rx="3" fill="#0a2559"/><rect x="324" y="32" width="34" height="16" rx="3" fill="#0a2559"/><rect x="374" y="32" width="34" height="16" rx="3" fill="#0a2559"/><circle cx="80" cy="78" r="10" fill="#222"/><circle cx="170" cy="78" r="10" fill="#222"/><circle cx="330" cy="78" r="10" fill="#222"/><circle cx="420" cy="78" r="10" fill="#222"/></svg><div class="track"></div></header><main>
+.hero{background:linear-gradient(180deg,#0a2559 0%,#123f8f 62%,#2b5ea8 100%)}
+.hero-in{padding-bottom:96px}
+.train{width:min(560px,100%);right:0;bottom:15px;animation:roll 2.2s ease-out}
+.piles{position:absolute;left:0;bottom:15px;width:min(260px,40%);z-index:0;opacity:.95}
+.plate{font:800 11px/1 system-ui;letter-spacing:1.5px;color:#0a2559;background:linear-gradient(#e9eef5,#b9c3d1);padding:5px 8px;border-radius:3px;border:1px solid #fff;box-shadow:inset 0 0 0 1px #6c7a90}
+.track{background:repeating-linear-gradient(90deg,#6b4f36 0 9px,#8b7c68 9px 24px);height:15px}
+:root{--card:#efe9dc}
+:root:not([data-theme="light"]){}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#1a2230}}
+:root[data-theme="dark"]{--card:#1a2230}
+@media(max-width:560px){.piles{display:none}.train{width:118%;right:-6%}.hero-in{padding-bottom:84px}}
+.stage{position:absolute;left:0;right:0;bottom:15px;height:110px;overflow:hidden;z-index:1;pointer-events:none}
+.stage .train{position:absolute;left:0;bottom:0;right:auto;width:560px;max-width:none;animation:drive 20s linear infinite}
+@keyframes drive{from{transform:translateX(-580px)}to{transform:translateX(100vw)}}
+@media(max-width:560px){.stage .train{width:420px;right:auto}@keyframes drive{from{transform:translateX(-440px)}to{transform:translateX(100vw)}}}
+@media(prefers-reduced-motion:reduce){.stage .train{animation:none;left:auto;right:0}}
+</style></head><body><header class="hero"><div class="hero-in"><div class="brand"><span class="logo">ONCF</span><span class="tag">Office National des Chemins de Fer</span></div><h1>Graphique hebdomadaire de service</h1><div class="ps">Personnel roulant</div><div class="who" id="who"></div></div><div class="stage"><svg class="train" viewBox="0 0 700 108" aria-hidden="true"><path d="M6 56 H106 V72 L91 86 H21 L6 72Z" fill="#4b5058"/><path d="M10 56 Q31 36 54 44 Q80 30 102 56Z" fill="#d9c9a3"/><path d="M16 64 H96" stroke="#2f343b" stroke-width="2"/><circle cx="28" cy="93" r="6.5" fill="#1b1e22"/><circle cx="42" cy="93" r="6.5" fill="#1b1e22"/><circle cx="70" cy="93" r="6.5" fill="#1b1e22"/><circle cx="84" cy="93" r="6.5" fill="#1b1e22"/><rect x="106" y="80" width="12" height="3" fill="#222"/><path d="M118 56 H218 V72 L203 86 H133 L118 72Z" fill="#4b5058"/><path d="M122 56 Q143 36 166 44 Q192 30 214 56Z" fill="#d9c9a3"/><path d="M128 64 H208" stroke="#2f343b" stroke-width="2"/><circle cx="140" cy="93" r="6.5" fill="#1b1e22"/><circle cx="154" cy="93" r="6.5" fill="#1b1e22"/><circle cx="182" cy="93" r="6.5" fill="#1b1e22"/><circle cx="196" cy="93" r="6.5" fill="#1b1e22"/><rect x="218" y="80" width="12" height="3" fill="#222"/><path d="M230 56 H330 V72 L315 86 H245 L230 72Z" fill="#4b5058"/><path d="M234 56 Q255 36 278 44 Q304 30 326 56Z" fill="#d9c9a3"/><path d="M240 64 H320" stroke="#2f343b" stroke-width="2"/><circle cx="252" cy="93" r="6.5" fill="#1b1e22"/><circle cx="266" cy="93" r="6.5" fill="#1b1e22"/><circle cx="294" cy="93" r="6.5" fill="#1b1e22"/><circle cx="308" cy="93" r="6.5" fill="#1b1e22"/><rect x="330" y="80" width="12" height="3" fill="#222"/><g transform="translate(340,0)">
+<path d="M10 40 Q10 33 20 32 H336 Q346 33 350 42 L356 68 H4Z" fill="#ececec"/>
+<path d="M4 68 L10 44 Q12 34 24 32 H42 V68Z" fill="#f08a1f"/><path d="M356 68 L350 44 Q348 34 336 32 H318 V68Z" fill="#f08a1f"/>
+<path d="M12 36 Q14 32 22 32 H338 Q346 32 349 38 L350 44 H10Z" fill="#f08a1f"/>
+<rect x="42" y="42" width="6" height="26" fill="#d9d9d9"/><rect x="312" y="42" width="6" height="26" fill="#d9d9d9"/>
+<rect x="60" y="41" width="30" height="26" fill="#a3a9ad"/><line x1="66" y1="42" x2="66" y2="66" stroke="#7d848a" stroke-width="1"/><line x1="69" y1="42" x2="69" y2="66" stroke="#7d848a" stroke-width="1"/><line x1="72" y1="42" x2="72" y2="66" stroke="#7d848a" stroke-width="1"/><line x1="75" y1="42" x2="75" y2="66" stroke="#7d848a" stroke-width="1"/><line x1="78" y1="42" x2="78" y2="66" stroke="#7d848a" stroke-width="1"/><line x1="81" y1="42" x2="81" y2="66" stroke="#7d848a" stroke-width="1"/><line x1="84" y1="42" x2="84" y2="66" stroke="#7d848a" stroke-width="1"/><line x1="87" y1="42" x2="87" y2="66" stroke="#7d848a" stroke-width="1"/><line x1="90" y1="42" x2="90" y2="66" stroke="#7d848a" stroke-width="1"/>
+<rect x="96" y="44" width="11" height="17" rx="2" fill="none" stroke="#9a9a9a" stroke-width="1.2"/>
+<path d="M100 68 Q170 24 232 36 Q300 44 322 68Z" fill="#f08a1f"/><path d="M146 68 Q196 42 238 46 Q282 50 298 68Z" fill="#ececec"/><path d="M182 68 Q226 52 268 68Z" fill="#f08a1f"/>
+<rect x="18" y="42" width="9" height="12" rx="4" fill="#2b3238"/><rect x="333" y="42" width="9" height="12" rx="4" fill="#2b3238"/>
+
+<rect x="4" y="66" width="352" height="16" fill="#1f2b2e"/><rect x="0" y="72" width="8" height="5" fill="#1f2b2e"/><rect x="352" y="72" width="8" height="5" fill="#1f2b2e"/>
+
+<path d="M44 32 L66 20 H100 L112 32 M66 20 H100 M78 20 V14 M70 14 H90 M236 32 L252 20 H292 L306 32 M262 20 V14 M254 14 H280 M150 32 V22 H210 V32" stroke="#232a2e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<circle cx="44" cy="90" r="8" fill="#1b1e22"/><circle cx="68" cy="90" r="8" fill="#1b1e22"/><circle cx="292" cy="90" r="8" fill="#1b1e22"/><circle cx="316" cy="90" r="8" fill="#1b1e22"/>
+</g></svg></div><svg class="piles" viewBox="0 0 260 60" aria-hidden="true"><path d="M0 60 L0 44 Q40 14 90 40 Q120 10 170 36 Q210 20 260 48 V60Z" fill="#d9c9a3"/><path d="M0 60 L0 52 Q50 34 100 50 Q150 30 200 50 Q232 42 260 54 V60Z" fill="#c4b184"/></svg><div class="track"></div></header><main>
 <div id="app"><p class="mut" style="text-align:center">Chargement…</p></div>
 </main>
 <datalist id="codes"><option value="000">Repos périodique</option><option value="002">Service militaire</option><option value="003">Disponibilité</option><option value="004">Absence irrég., congé S/S, mise en disponibilité</option><option value="005">Repos compensateur, repos été, repos ramadan</option><option value="006">Congé mariage, décès, déménagement, foot-ball, Mecque</option><option value="007">Visite médicale ne concernant pas la sécurité</option><option value="008">Congé délégué</option><option value="010">Congé régulier, congé maladie, naissance</option><option value="011">BES - MP</option><option value="012">Délégation</option><option value="013">Repos fêtes légales (18 nov., 3 mars, 1er mai)</option><option value="014">Accompagnement des machines en véhicules</option><option value="015">Remise de décoration</option><option value="016">Agent en position de maladie ou BHS</option><option value="017">Parcours en voiture</option><option value="018">Journée blanche prévue au roulement</option><option value="019">Hospitalisation suite à BHS</option><option value="020">Hospitalisation suite à BES ou MP</option><option value="027">Réserve secours</option><option value="028">Réserve à disposition</option><option value="037">Haut le pied</option><option value="040">Ligne : trains voy.-mess.-march.-navettes-remontes</option><option value="041">Ligne : AICRE ou faisant fonction AICRE</option><option value="045">Conduite machines en essai / train d'essai / Tx (voie-LC) / poussée des trains en gare</option><option value="050">Manœuvre gare O.N.C.F.</option><option value="055">Manœuvre au compte d'un tiers</option><option value="060">Service sédentaire (mesure disciplinaire, insuffisance prof., demande de l'agent ou prescription médicale)</option><option value="061">Cours spéciaux pour agents insuffisants</option><option value="062">Service sédentaire pour besoin de service</option><option value="070">Faisant fonction chef de réserve</option><option value="071">Faisant fonction chef de conduite ou chef tract.</option><option value="072">Faisant fonction agent faisant des conférences au personnel</option><option value="080">Double EQ avec F. Dortoir assurant train ligne</option><option value="081">Conduite des fourgons chaudières</option><option value="082">Double EQ avec F. Dortoir assurant train de service voie</option><option value="090">Journée blanche non prévue au roulement</option><option value="091">Congé don de sang</option><option value="092">Agent en service doux suite à BES ou MP</option><option value="093">Visite médicale commandée à résidence ou hors résidence</option><option value="094">Cours et école de perfectionnement</option><option value="095">Commission de réforme, commission de vote et dépouillement, défenseur conseil de discipline, enquête judiciaire</option><option value="1XX">Agent en détachement</option><option value="5XX">Stage d'autorisation à la conduite à résidence</option><option value="6XX">Stage d'autorisation à la conduite hors résidence</option><option value="7XX">Stage d'extension à la conduite à résidence (en double avec l'agent titulaire)</option><option value="8XX">Stage d'extension à la conduite hors résidence (en double avec l'agent titulaire, reconnaissance ligne)</option></datalist>
@@ -144,8 +174,10 @@ function viewRows(st){
 }
 let VIEW=[];
 function restLab(day){
-  const out=[],D0=toD(day).getTime(),D1=D0+864e5;
-  resolveAll().forEach(r=>{
+  const out=[],D0=toD(day).getTime(),D1=D0+864e5,all=resolveAll();
+  const svcDay=[...all.values()].some(r=>!r.auto&&!isConge(r.code)&&r.prise&&r.fin&&(r.date===day||(r.da||(r.fin<r.prise?add(r.date,1):r.date))===day));
+  if(svcDay)return out;
+  all.forEach(r=>{
     if(r.dup)return;
     if(r.auto){
       const st=dtm(r.sd,r.prise),en=r.fin?dtm(r.da,r.fin):toD(r.sd).getTime()+864e5;
@@ -186,7 +218,7 @@ function render0(){
   });
   let g='<div class="hd"><div>Dates</div><div class="hrs">'+[...Array(24)].map((_,i)=>`<div>${i+1}</div>`).join("")+'</div></div>';
   days.forEach(d=>{g+=`<div class="rw"><div class="d">${fr(d)}</div><div class="cells">${(bars[d]||[]).map(([x,y,l])=>`<div class="bar" style="left:${x/24*100}%;width:${(y-x)/24*100}%"></div>${l?`<div class="bl" style="left:${(x+y)/2/24*100}%">${esc(l)}</div>`:""}`).join("")}${restLab(d).map(q=>`<div class="bl c" style="left:${(q.a+q.b)/2/24*100}%">${q.t}</div>`).join("")}</div></div>`});
-  const quick=[["000","Repos"],["050","Manœuvre"],["040","Ligne"],["045","Essai"],["028","Réserve"],["010","Congé"]];
+  const quick=[["000","Repos"],["050","Manœuvre"],["040","Ligne"],["094","Essai"],["028","Réserve"],["010","Congé"]];
   const wd=d=>toD(d).toLocaleDateString("fr-FR",{weekday:"short"}).replace(".","");
   $("#app").innerHTML=`
   <div class="card np nav">
@@ -257,6 +289,7 @@ function sync(){
   $("#rnote").textContent=rp?"Repos : début = fin du dernier service, fin = prise du service suivant, gare 600 (automatique). Une seule ligne pour tout le repos.":"Congé : journée entière, gare 600 (automatique).";
   $("#gm").style.display=c==="050"?"block":"none";$("#tr").style.display=(c==="040"||c==="041")?"block":"none";
   if(c==="050"&&!$("#f_gd").value){$("#f_gd").value="600";$("#f_ga").value="600"}
+  if(c==="094"&&!$("#f_prise").value&&!$("#f_fin").value){$("#f_prise").value="08:00";$("#f_fin").value="16:00"}
   $("#vac").style.display=c==="050"?"block":"none";
   markVac();
   $("#ec").textContent=c?(dt&&/^0/.test(c)?"1"+c.slice(1):c):"…";
