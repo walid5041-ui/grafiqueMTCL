@@ -180,7 +180,7 @@ function restLab(day){
   all.forEach(r=>{
     if(r.dup)return;
     if(r.auto){
-      const st=dtm(r.sd,r.prise),en=r.fin?dtm(r.da,r.fin):toD(r.sd).getTime()+864e5;
+      const st=dtm(r.sd,r.prise),en=r.fin?dtm(r.da,r.fin):Math.max(toD(r.sd).getTime(),toD(r.date).getTime())+864e5;
       const a=Math.max(st,D0),b=Math.min(en,D1);
       if(b-a>=1.5*36e5)out.push({a:(a-D0)/36e5,b:(b-D0)/36e5,t:"REPOS"});
     }else if(isConge(r.code)&&r.date===day)out.push({a:0,b:24,t:"CONGÉ"});
@@ -324,17 +324,17 @@ async function dl(){
     });
     for(let d=0;d<8;d++){
       const day=add(S.st,d),yc=(GR[d]+GR[d+1])/2,dd=toD(day);
-      restLab(day).forEach(q=>{doc.setFontSize(11);doc.text(lat(q.t),X(gx((q.a+q.b)/2)),Y(yc),{align:"center",baseline:"middle"})});
+      restLab(day).forEach(q=>{doc.setFontSize(11);doc.text(lat(q.t),X(gx((q.a+q.b)/2)),Y(yc)+4,{align:"center"})});
       txt(String(dd.getDate()),X((139+190)/2),Y(yc),30);
       (bars[day]||[]).forEach(([x0,x1,c,lb])=>{
-        const xa=X(gx(x0)),xb=X(gx(x1)),y=Y(yc);
+        const xa=X(gx(x0)),xb=X(gx(x1)),y=Y(GR[d]+(GR[d+1]-GR[d])*0.68);
         doc.setLineDash([]);doc.setLineWidth(2.4);
         if(c==="050"||c==="055"){doc.setLineDash([6,4]);doc.line(xa,y,xb,y);doc.setLineDash([])}
         else if(c==="017"){doc.setLineWidth(1);doc.line(xa,y,xb,y);for(let x=xa;x<=xb;x+=4)doc.line(x,y-5,x,y+5)}
         else if(c==="027"||c==="028"){doc.setLineWidth(1.4);let px=xa,up=true;while(px<xb){const nx=Math.min(px+4,xb);doc.line(px,y+(up?-3.5:3.5),nx,y+(up?3.5:-3.5));px=nx;up=!up}}
         else if(c==="037"){doc.setLineWidth(1);doc.line(xa,y,xb,y);doc.setFontSize(7);doc.text("H.L.P.",(xa+xb)/2,y-5,{align:"center"})}
         else{doc.line(xa,y,xb,y);doc.setLineWidth(1.6);doc.line(xa,y-6,xa,y);doc.line(xb,y-6,xb,y)}
-        if(lb){doc.setFontSize(8.5);doc.text(lat(lb).toUpperCase(),(xa+xb)/2,y-9,{align:"center"})}
+        if(lb){doc.setFontSize(9);doc.text(lat(lb).toUpperCase(),(xa+xb)/2,y-5,{align:"center"})}
       });
     }
   };
