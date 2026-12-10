@@ -22,9 +22,9 @@ button.sec{background:transparent;color:var(--fg);border:1px solid var(--line)}
 .hd,.rw{display:grid;grid-template-columns:70px 1fr}
 .hd div:first-child,.rw .d{border-right:2px solid var(--line);padding:2px 4px;font-size:12px}
 .hrs{display:grid;grid-template-columns:repeat(24,1fr);font-size:11px;text-align:center}
-.rw{border-top:1px solid var(--line);height:34px}
+.rw{border-top:1px solid var(--line);height:44px}
 .cells{position:relative;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/24 - 1px),var(--mut) calc(100%/24 - 1px) calc(100%/24))}
-.bar{position:absolute;top:12px;height:10px;background:var(--bar);border-radius:2px}
+.bar{position:absolute;top:27px;height:10px;background:var(--bar);border-radius:2px}
 .bar:before{content:"";position:absolute;left:0;right:0;top:-5px;border-top:2px solid var(--bar)}
 table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
 th,td{border:1px solid var(--line);padding:3px 5px;text-align:center}
@@ -70,6 +70,7 @@ button{font-weight:600}
 .sm{padding:6px 10px!important;min-width:38px}
 .rc{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:var(--bg);margin-top:8px;cursor:pointer;border:1px solid transparent}.rc:active{border-color:var(--acc)}
 .rc.auto{border-left:4px solid #f2a900}.rd{min-width:64px;font-weight:700;font-size:13px}.rm{flex:1;min-width:0}.rt{font:13px ui-monospace,Consolas,monospace;color:var(--mut)}.ra{display:flex;gap:6px}
+.bl{position:absolute;top:3px;transform:translateX(-50%);font:800 11px system-ui;white-space:nowrap;color:var(--fg)}.bl.c{top:14px;font-size:13px;letter-spacing:1px}
 </style></head><body><header class="hero"><div class="hero-in"><div class="brand"><span class="logo">ONCF</span><span class="tag">Office National des Chemins de Fer</span></div><h1>Graphique hebdomadaire de service</h1><div class="ps">Personnel roulant</div><div class="who" id="who"></div></div><svg class="train" viewBox="0 0 520 96" aria-hidden="true"><path d="M8 22 H410 Q478 22 512 66 L512 74 H8 Z" fill="#fff"/><rect x="8" y="56" width="504" height="9" fill="#f2a900"/><path d="M430 30 H452 Q476 34 492 54 H430 Z" fill="#0a2559"/><rect x="24" y="32" width="34" height="16" rx="3" fill="#0a2559"/><rect x="74" y="32" width="34" height="16" rx="3" fill="#0a2559"/><rect x="124" y="32" width="34" height="16" rx="3" fill="#0a2559"/><rect x="174" y="32" width="34" height="16" rx="3" fill="#0a2559"/><rect x="224" y="32" width="34" height="16" rx="3" fill="#0a2559"/><rect x="274" y="32" width="34" height="16" rx="3" fill="#0a2559"/><rect x="324" y="32" width="34" height="16" rx="3" fill="#0a2559"/><rect x="374" y="32" width="34" height="16" rx="3" fill="#0a2559"/><circle cx="80" cy="78" r="10" fill="#222"/><circle cx="170" cy="78" r="10" fill="#222"/><circle cx="330" cy="78" r="10" fill="#222"/><circle cx="420" cy="78" r="10" fill="#222"/></svg><div class="track"></div></header><main>
 <div id="app"><p class="mut" style="text-align:center">Chargement…</p></div>
 </main>
@@ -96,7 +97,7 @@ const emit=()=>{const o=rd(),snap={docs:Object.entries(o).map(([id,v])=>({id,dat
 col={doc:id=>({set:async v=>{const o=rd();o[id]=v;wr(o);emit()}}),onSnapshot:f=>{subs.push(f);emit()}};
 function onSnap(s){
   periods={};profile=null;
-  s.docs.forEach(d=>{const v=d.data();if(d.id==="profile")profile=v;else if(d.id.startsWith("p_")&&v&&v.start&&Array.isArray(v.rows))periods[v.start]=v});
+  s.docs.forEach(d=>{const v=d.data();if(d.id==="profile")profile=v;else if(d.id==="settings"){SET={gares:{},trains:[],...v}}else if(false){}else if(d.id.startsWith("p_")&&v&&v.start&&Array.isArray(v.rows))periods[v.start]=v});
   ready=true;
   if(profile&&!cur)cur=pStart(today);
   render();
@@ -109,7 +110,15 @@ function render(){
   try{render0()}catch(e){fail("Erreur d’affichage : "+((e&&e.message)||e))}
 }
 
-const REPOS=["000","005","013"];
+const REPOS=["000","005","013"],CONGE=["006","008","010","091"];
+let SET={gares:{},trains:[]};
+const isConge=c=>CONGE.includes(String(c||"").trim());
+const PRESET_TR=["8208","8210-6207","6207-8207","8213"];
+const trainsList=()=>[...PRESET_TR,...(SET.trains||[]).filter(t=>!PRESET_TR.includes(t))];
+const garCode=n=>n==="JORF"?"600":((SET.gares||{})[n]||"");
+const setSet=v=>{SET=v;const o=rd();o.settings=v;wr(o)};
+const vacOf=r=>({"06:00|14:00":"Matinée","14:00|22:00":"Soirée","22:00|06:00":"Nuit"})[r.prise+"|"+r.fin]||"";
+const lab=r=>(r.code==="050"||r.code==="055")?vacOf(r):(r.train||"");
 const isRepos=c=>REPOS.includes(String(c||"").trim());
 const dtm=(d,t)=>toD(d).getTime()+hh(t||"0:0")*36e5;
 const tmS=ms=>{const d=new Date(ms);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
@@ -118,11 +127,11 @@ function resolveAll(){
   const svc=all.filter(o=>!isRepos(o.code)&&o.prise&&o.fin).map(o=>({s:dtm(o.date,o.prise),e:dtm(o.da||(o.fin<o.prise?add(o.date,1):o.date),o.fin)})).sort((a,b)=>a.s-b.s);
   const map=new Map(),seen=new Set();
   all.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(o=>{
-    if(!isRepos(o.code)){map.set(o,{...o,_o:o});return}
+    if(!isRepos(o.code)){map.set(o,isConge(o.code)?{...o,_o:o,gd:"600",ga:"600"}:{...o,_o:o});return}
     const D0=toD(o.date).getTime(),D1=D0+864e5;
     let prev=null;svc.forEach(x=>{if(x.e<=D1&&D0-x.e<=2*864e5&&(!prev||x.e>prev.e))prev=x});
     const start=prev?prev.e:D0,next=svc.find(x=>x.s>start);
-    const r={...o,_o:o,auto:true,sd:fmt(new Date(start)),prise:tmS(start),da:"",fin:""};
+    const r={...o,_o:o,auto:true,gd:"600",ga:"600",sd:fmt(new Date(start)),prise:tmS(start),da:"",fin:""};
     if(next){r.da=fmt(new Date(next.s));r.fin=tmS(next.s)}
     if(seen.has(start))r.dup=true;seen.add(start);
     map.set(o,r);
@@ -134,6 +143,18 @@ function viewRows(st){
   return [...(((periods[st]||{}).rows)||[])].map(o=>map.get(o)).filter(Boolean).sort((a,b)=>dtm(a.sd||a.date,a.prise)-dtm(b.sd||b.date,b.prise));
 }
 let VIEW=[];
+function restLab(day){
+  const out=[],D0=toD(day).getTime(),D1=D0+864e5;
+  resolveAll().forEach(r=>{
+    if(r.dup)return;
+    if(r.auto){
+      const st=dtm(r.sd,r.prise),en=r.fin?dtm(r.da,r.fin):toD(r.sd).getTime()+864e5;
+      const a=Math.max(st,D0),b=Math.min(en,D1);
+      if(b-a>=1.5*36e5)out.push({a:(a-D0)/36e5,b:(b-D0)/36e5,t:"REPOS"});
+    }else if(isConge(r.code)&&r.date===day)out.push({a:0,b:24,t:"CONGÉ"});
+  });
+  return out;
+}
 const ec=r=>r.dt&&/^0/.test(String(r.code))?"1"+String(r.code).slice(1):r.code;
 const wk=st=>Math.floor(diff(profile.cycle,st)/8)+1;
 const codeLib=c=>{const o=[...document.querySelectorAll("#codes option")].find(x=>x.value.toUpperCase()===String(c).toUpperCase());return o?o.textContent:""};
@@ -160,11 +181,11 @@ function render0(){
   rows.forEach(r=>{
     if(r.auto||!r.prise||!r.fin)return;
     const a=hh(r.prise),b=hh(r.fin),same=!r.da||r.da===r.date;
-    const put=(d,x,y)=>{if(y>x)(bars[d]=bars[d]||[]).push([x,y])};
+    const put=(d,x,y)=>{if(y>x)(bars[d]=bars[d]||[]).push([x,y,lab(r)])};
     if(same&&b>=a)put(r.date,a,b);else{put(r.date,a,24);put(r.da||add(r.date,1),0,b)}
   });
   let g='<div class="hd"><div>Dates</div><div class="hrs">'+[...Array(24)].map((_,i)=>`<div>${i+1}</div>`).join("")+'</div></div>';
-  days.forEach(d=>{g+=`<div class="rw"><div class="d">${fr(d)}</div><div class="cells">${(bars[d]||[]).map(([x,y])=>`<div class="bar" style="left:${x/24*100}%;width:${(y-x)/24*100}%"></div>`).join("")}</div></div>`});
+  days.forEach(d=>{g+=`<div class="rw"><div class="d">${fr(d)}</div><div class="cells">${(bars[d]||[]).map(([x,y,l])=>`<div class="bar" style="left:${x/24*100}%;width:${(y-x)/24*100}%"></div>${l?`<div class="bl" style="left:${(x+y)/2/24*100}%">${esc(l)}</div>`:""}`).join("")}${restLab(d).map(q=>`<div class="bl c" style="left:${(q.a+q.b)/2/24*100}%">${q.t}</div>`).join("")}</div></div>`});
   const quick=[["000","Repos"],["050","Manœuvre"],["040","Ligne"],["045","Essai"],["028","Réserve"],["010","Congé"]];
   const wd=d=>toD(d).toLocaleDateString("fr-FR",{weekday:"short"}).replace(".","");
   $("#app").innerHTML=`
@@ -185,8 +206,10 @@ function render0(){
    <div class="mut" id="lib"></div>
    <label class="sw"><input type="checkbox" id="f_dt" ${o.dt?"checked":""}><span>En détachement <small class="mut">(code : <b id="ec"></b>)</small></span></label>
    <div id="vac" style="display:none"><label>Vacation</label><div class="chips"><button type="button" class="chip q" data-v="06:00|14:00"><b>Matinée</b><span>06:00–14:00</span></button><button type="button" class="chip q" data-v="14:00|22:00"><b>Soirée</b><span>14:00–22:00</span></button><button type="button" class="chip q" data-v="22:00|06:00"><b>Nuit</b><span>22:00–06:00</span></button></div></div>
+   <div id="gm" style="display:none"><label>Gare de manœuvre</label><div class="chips">${["JORF","Laasilat","Tamedrost"].map(n=>`<button type="button" class="chip q" data-g="${n}"><b>${n}</b><span>${garCode(n)||"code ?"}</span></button>`).join("")}</div></div>
+   <div id="tr" style="display:none"><label>N° du train</label><div class="chips">${trainsList().map(t=>`<button type="button" class="chip q" data-t="${t}"><b>${t}</b></button>`).join("")}</div><input id="f_train" placeholder="ou écris le n° (ex. 8208)" value="${esc(o.train)}" style="margin-top:6px"></div>
    <div id="times" class="g2"><div><label>Prise de service</label><input type="time" id="f_prise" value="${esc(o.prise)}"></div><div><label>Fin de service</label><input type="time" id="f_fin" value="${esc(o.fin)}"></div></div>
-   <p class="mut" id="rnote" style="display:none">Repos : début = fin du dernier service, fin = prise du service suivant (automatique). Une seule ligne pour tout le repos.</p>
+   <p class="mut" id="rnote" style="display:none"></p>
    <details id="more" ${(o.cat||o.gd||o.ga||o.h||o.m||o.i||o.da)?"open":""}><summary>Plus de détails (gares, conduite…)</summary>
     <div class="g2" style="margin-top:8px">
      <div><label>Catégorie train</label><input id="f_cat" maxlength="2" value="${esc(o.cat)}"></div>
@@ -200,7 +223,7 @@ function render0(){
    <p class="err" id="msg"></p><button id="sv" class="big">${EDIT?"Mettre à jour":"Enregistrer"}</button>
   </div>
   <div class="card list"><b>Services de la semaine ${wk(cur)}</b>
-   ${rows.length?rows.map((r,i)=>`<div class="rc${r.auto?" auto":""}" data-e="${i}"><div class="rd">${fr(r.sd||r.date)}</div><div class="rm"><b>${esc(ec(r))}</b> <span class="mut">${esc(codeLib(r.code))}</span><div class="rt">${r.prise?esc(r.prise)+" → "+(r.fin?esc(r.fin):"…"):""}${r.da&&r.da!==(r.sd||r.date)?" ("+fr(r.da)+")":""}${r.auto?" · auto":""}</div></div><div class="ra"><button class="sec sm" data-e="${i}" aria-label="Modifier">✎</button><button class="sec sm" data-del="${i}" aria-label="Supprimer">×</button></div></div>`).join(""):'<p class="mut">Aucune ligne pour cette semaine. Choisis un jour et un code ci-dessus.</p>'}
+   ${rows.length?rows.map((r,i)=>`<div class="rc${r.auto?" auto":""}" data-e="${i}"><div class="rd">${fr(r.sd||r.date)}</div><div class="rm"><b>${esc(ec(r))}</b> <span class="mut">${esc(codeLib(r.code))}</span><div class="rt">${r.prise?esc(r.prise)+" → "+(r.fin?esc(r.fin):"…"):""}${r.da&&r.da!==(r.sd||r.date)?" ("+fr(r.da)+")":""}${r.train?" · train "+esc(r.train):""}${r.auto?" · auto":""}</div></div><div class="ra"><button class="sec sm" data-e="${i}" aria-label="Modifier">✎</button><button class="sec sm" data-del="${i}" aria-label="Supprimer">×</button></div></div>`).join(""):'<p class="mut">Aucune ligne pour cette semaine. Choisis un jour et un code ci-dessus.</p>'}
   </div>`;
   const go=p=>{cur=p;SEL=null;EDIT=null;render()};
   $("#per").onchange=e=>go(e.target.value);
@@ -215,14 +238,27 @@ function render0(){
   $("#f_code").oninput=sync;$("#f_dt").onchange=sync;$("#f_prise").oninput=$("#f_fin").oninput=markVac;
   document.querySelectorAll(".rc").forEach(c=>c.onclick=e=>{if(e.target.closest("[data-del]"))return;const r=VIEW[+c.dataset.e];if(!r)return;EDIT=r._o;SEL=r._o.date;render();$(".form").scrollIntoView({behavior:"smooth",block:"start"})});
   document.querySelectorAll("[data-del]").forEach(b=>b.onclick=e=>{e.stopPropagation();del(+b.dataset.del)});
+  document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{$("#f_train").value=b.dataset.t;markVac()});
+  $("#f_train").oninput=markVac;
+  document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{
+    const n=b.dataset.g;let c=garCode(n);
+    if(!c){c=(prompt("Code de la gare "+n+" (voir le tableau des codes gares) :")||"").trim();if(!/^\d{1,6}$/.test(c))return;setSet({...SET,gares:{...SET.gares,[n]:c}});b.querySelector("span").textContent=c}
+    $("#f_gd").value=c;$("#f_ga").value=c;markVac()});
   sync();markVac();
 }
-function markVac(){const k=$("#f_prise").value+"|"+$("#f_fin").value;document.querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("vsel",b.dataset.v===k))}
+function markVac(){
+  const t=$("#f_train").value.trim();document.querySelectorAll("[data-t]").forEach(b=>b.classList.toggle("vsel",b.dataset.t===t));
+  const g=$("#f_gd").value.trim();document.querySelectorAll("[data-g]").forEach(b=>b.classList.toggle("vsel",!!g&&garCode(b.dataset.g)===g));
+const k=$("#f_prise").value+"|"+$("#f_fin").value;document.querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("vsel",b.dataset.v===k))}
 function sync(){
-  const c=$("#f_code").value.trim().toUpperCase(),dt=$("#f_dt").checked,rp=isRepos(c);
+  const c=$("#f_code").value.trim().toUpperCase(),dt=$("#f_dt").checked,rp=isRepos(c),cg=isConge(c);
   $("#lib").textContent=codeLib(c);
-  $("#times").style.display=rp?"none":"";$("#rnote").style.display=rp?"block":"none";
+  $("#times").style.display=(rp||cg)?"none":"";$("#rnote").style.display=(rp||cg)?"block":"none";
+  $("#rnote").textContent=rp?"Repos : début = fin du dernier service, fin = prise du service suivant, gare 600 (automatique). Une seule ligne pour tout le repos.":"Congé : journée entière, gare 600 (automatique).";
+  $("#gm").style.display=c==="050"?"block":"none";$("#tr").style.display=(c==="040"||c==="041")?"block":"none";
+  if(c==="050"&&!$("#f_gd").value){$("#f_gd").value="600";$("#f_ga").value="600"}
   $("#vac").style.display=c==="050"?"block":"none";
+  markVac();
   $("#ec").textContent=c?(dt&&/^0/.test(c)?"1"+c.slice(1):c):"…";
   document.querySelectorAll("[data-c]").forEach(b=>b.classList.toggle("vsel",b.dataset.c===c));
 }
@@ -250,13 +286,14 @@ async function dl(){
     S.rows.forEach(r=>{
       if(r.auto||!r.prise||!r.fin)return;
       const a=hh(r.prise),b=hh(r.fin),same=!r.da||r.da===r.date;
-      const put=(d,x,y)=>{if(y>x)(bars[d]=bars[d]||[]).push([x,y,r.code])};
+      const put=(d,x,y)=>{if(y>x)(bars[d]=bars[d]||[]).push([x,y,r.code,lab(r)])};
       if(same&&b>=a)put(r.date,a,b);else{put(r.date,a,24);put(r.da||add(r.date,1),0,b)}
     });
     for(let d=0;d<8;d++){
       const day=add(S.st,d),yc=(GR[d]+GR[d+1])/2,dd=toD(day);
+      restLab(day).forEach(q=>{doc.setFontSize(11);doc.text(lat(q.t),X(gx((q.a+q.b)/2)),Y(yc),{align:"center",baseline:"middle"})});
       txt(String(dd.getDate()),X((139+190)/2),Y(yc),30);
-      (bars[day]||[]).forEach(([x0,x1,c])=>{
+      (bars[day]||[]).forEach(([x0,x1,c,lb])=>{
         const xa=X(gx(x0)),xb=X(gx(x1)),y=Y(yc);
         doc.setLineDash([]);doc.setLineWidth(2.4);
         if(c==="050"||c==="055"){doc.setLineDash([6,4]);doc.line(xa,y,xb,y);doc.setLineDash([])}
@@ -264,6 +301,7 @@ async function dl(){
         else if(c==="027"||c==="028"){doc.setLineWidth(1.4);let px=xa,up=true;while(px<xb){const nx=Math.min(px+4,xb);doc.line(px,y+(up?-3.5:3.5),nx,y+(up?3.5:-3.5));px=nx;up=!up}}
         else if(c==="037"){doc.setLineWidth(1);doc.line(xa,y,xb,y);doc.setFontSize(7);doc.text("H.L.P.",(xa+xb)/2,y-5,{align:"center"})}
         else{doc.line(xa,y,xb,y);doc.setLineWidth(1.6);doc.line(xa,y-6,xa,y);doc.line(xb,y-6,xb,y)}
+        if(lb){doc.setFontSize(8.5);doc.text(lat(lb).toUpperCase(),(xa+xb)/2,y-9,{align:"center"})}
       });
     }
   };
@@ -322,11 +360,13 @@ async function save(){
   if(!SEL||!code){$("#msg").textContent="Choisis un jour et un code service.";return}
   const r={date:SEL,code,dt:$("#f_dt").checked,cat:v("cat"),gd:v("gd"),prise:v("prise"),da:v("da"),fin:v("fin"),ga:v("ga"),h:v("h"),m:v("m"),i:v("i")};
   if(code==="050"&&!r.prise){$("#msg").textContent="Code 050 : choisis la vacation (matinée / soirée / nuit).";return}
-  if(isRepos(code)){r.prise="";r.fin="";r.da=""}
+  r.train=(code==="040"||code==="041")?v("train"):"";
+  if(isRepos(code)||isConge(code)){r.prise="";r.fin="";r.da="";r.gd="600";r.ga="600"}
   else if(r.prise&&r.fin&&!r.da&&r.fin<r.prise)r.da=add(r.date,1);
   const rows=[...((periods[cur]||{}).rows||[])];
   const k=EDIT?rows.indexOf(EDIT):-1;
   if(k>=0)rows[k]=r;else rows.push(r);
+  if(r.train&&!trainsList().includes(r.train))setSet({...SET,trains:[...(SET.trains||[]),r.train]});
   EDIT=null;
   try{await col.doc("p_"+cur).set({start:cur,rows})}catch(e){$("#msg").textContent="Échec de l’enregistrement."}
 }
