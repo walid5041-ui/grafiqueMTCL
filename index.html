@@ -145,7 +145,7 @@ let SET={gares:{},trains:[]};
 const isConge=c=>CONGE.includes(String(c||"").trim());
 const PRESET_TR=["8208","8210-6207","6207-8207","8213"];
 const trainsList=()=>[...PRESET_TR,...(SET.trains||[]).filter(t=>!PRESET_TR.includes(t))];
-const garCode=n=>n==="JORF"?"600":n==="Mohamedia"?"217":((SET.gares||{})[n]||"");
+const garCode=n=>n==="JORF"?"600":n==="Mohammedia"?"217":((SET.gares||{})[n]||"");
 const setSet=v=>{SET=v;const o=rd();o.settings=v;wr(o)};
 const vacOf=r=>({"06:00|14:00":"Matinée","14:00|22:00":"Soirée","22:00|06:00":"Nuit"})[r.prise+"|"+r.fin]||"";
 const lab=r=>(r.code==="050"||r.code==="055")?vacOf(r):(r.code==="094"?("Cours"+(r.centre?" "+r.centre:"")):(r.train||""));
@@ -157,7 +157,7 @@ function resolveAll(){
   const svc=all.filter(o=>!isRepos(o.code)&&o.prise&&o.fin).map(o=>({s:dtm(o.date,o.prise),e:dtm(o.da||(o.fin<o.prise?add(o.date,1):o.date),o.fin)})).sort((a,b)=>a.s-b.s);
   const map=new Map(),seen=new Set();
   all.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(o=>{
-    if(!isRepos(o.code)){map.set(o,isConge(o.code)?{...o,_o:o,gd:"600",ga:"600"}:{...o,_o:o});return}
+    if(!isRepos(o.code)){map.set(o,isConge(o.code)?{...o,_o:o,gd:"600",ga:"600"}:{...o,_o:o,centre:o.centre==="Mohamedia"?"Mohammedia":o.centre});return}
     const D0=toD(o.date).getTime(),D1=D0+864e5;
     let prev=null;svc.forEach(x=>{if(x.e<=D1&&D0-x.e<=2*864e5&&(!prev||x.e>prev.e))prev=x});
     const start=prev?prev.e:D0,next=svc.find(x=>x.s>start);
@@ -239,7 +239,7 @@ function render0(){
    <label class="sw"><input type="checkbox" id="f_dt" ${o.dt?"checked":""}><span>En détachement <small class="mut">(code : <b id="ec"></b>)</small></span></label>
    <div id="vac" style="display:none"><label>Vacation</label><div class="chips"><button type="button" class="chip q" data-v="06:00|14:00"><b>Matinée</b><span>06:00–14:00</span></button><button type="button" class="chip q" data-v="14:00|22:00"><b>Soirée</b><span>14:00–22:00</span></button><button type="button" class="chip q" data-v="22:00|06:00"><b>Nuit</b><span>22:00–06:00</span></button></div></div>
    <div id="gm" style="display:none"><label>Gare de manœuvre</label><div class="chips">${["JORF","Laasilat","Tamedrost"].map(n=>`<button type="button" class="chip q" data-g="${n}"><b>${n}</b><span>${garCode(n)||"code ?"}</span></button>`).join("")}</div></div>
-   <div id="cf" style="display:none"><label>Centre de formation</label><div class="chips">${["Casa","Mohamedia"].map(n=>`<button type="button" class="chip q" data-cf="${n}"><b>Centre ${n}</b><span>${garCode(n)||"code ?"}</span></button>`).join("")}</div><input type="hidden" id="f_centre" value="${esc(o.centre)}"></div>
+   <div id="cf" style="display:none"><label>Centre de formation</label><div class="chips">${["Casa","Mohammedia"].map(n=>`<button type="button" class="chip q" data-cf="${n}"><b>Centre ${n}</b><span>${garCode(n)||"code ?"}</span></button>`).join("")}</div><input type="hidden" id="f_centre" value="${esc(o.centre==="Mohamedia"?"Mohammedia":o.centre)}"></div>
    <div id="tr" style="display:none"><label>N° du train</label><div class="chips">${trainsList().map(t=>`<button type="button" class="chip q" data-t="${t}"><b>${t}</b></button>`).join("")}</div><input id="f_train" placeholder="ou écris le n° (ex. 8208)" value="${esc(o.train)}" style="margin-top:6px"></div>
    <div id="times" class="g2"><div><label>Prise de service</label><input type="time" id="f_prise" value="${esc(o.prise)}"></div><div><label>Fin de service</label><input type="time" id="f_fin" value="${esc(o.fin)}"></div></div>
    <p class="mut" id="rnote" style="display:none"></p>
@@ -399,7 +399,7 @@ async function save(){
   if(!SEL||!code){$("#msg").textContent="Choisis un jour et un code service.";return}
   const r={date:SEL,code,dt:$("#f_dt").checked,cat:v("cat"),gd:v("gd"),prise:v("prise"),da:v("da"),fin:v("fin"),ga:v("ga"),h:v("h"),m:v("m"),i:v("i")};
   r.centre=code==="094"?v("centre"):"";
-  if(code==="094"&&!r.centre){$("#msg").textContent="Code 094 : choisis le centre de formation (Casa / Mohamedia).";return}
+  if(code==="094"&&!r.centre){$("#msg").textContent="Code 094 : choisis le centre de formation (Casa / Mohammedia).";return}
   if(code==="050"&&!r.prise){$("#msg").textContent="Code 050 : choisis la vacation (matinée / soirée / nuit).";return}
   r.train=(code==="040"||code==="041")?v("train"):"";
   if(isRepos(code)||isConge(code)){r.prise="";r.fin="";r.da="";r.gd="600";r.ga="600"}
