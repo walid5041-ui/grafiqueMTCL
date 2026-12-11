@@ -537,11 +537,12 @@ function feData(ym){
     if(r.dup||!String(r.date).startsWith(ym))return;
     const d=+r.date.slice(8,10)-1;if(!D[d])return;
     const svc=!r.auto&&!isConge(r.code)&&!isRepos(r.code)&&r.prise&&r.fin;
-    if(r.dt){D[d].repas+=2;D[d].dec+=1}else if(svc){D[d].repas+=1}
+    const away=String(r.ga||r.gd||"")!=="600";   // repos/congé en gare 600 (résidence) : rien
+    if(r.dt&&(svc||away)){D[d].repas+=2;D[d].dec+=1}else if(svc){D[d].repas+=1}
     if(svc){
       const a=hh(r.prise),b=hh(r.fin),same=!r.da||r.da===r.date;
-      if(same&&b>=a)D[d].bars.push([a,b]);
-      else{D[d].bars.push([a,24]);const nd=r.da||add(r.date,1);if(String(nd).startsWith(ym)&&D[+nd.slice(8,10)-1])D[+nd.slice(8,10)-1].bars.push([0,b])}
+      if(same&&b>=a)D[d].bars.push([a,b,lab(r)]);
+      else{D[d].bars.push([a,24,lab(r)]);const nd=r.da||add(r.date,1);if(String(nd).startsWith(ym)&&D[+nd.slice(8,10)-1])D[+nd.slice(8,10)-1].bars.push([0,b,lab(r)])}
     }
   });
   return D;
@@ -570,7 +571,8 @@ async function dlFE(){
     let tr=0,td=0;
     feData(ym).forEach((d,i)=>{
       const mid=230+29*i+14.5;
-      doc.setLineWidth(2.2);d.bars.forEach(([a,b])=>{if(b>a)doc.line(X(91+41*a),Y(mid),X(91+41*b),Y(mid))});
+      const yb=230+29*i+23;   // trait fin, près de la ligne basse de la case
+      doc.setLineWidth(1.1);d.bars.forEach(([a,b,l])=>{if(b>a){doc.line(X(91+41*a),Y(yb),X(91+41*b),Y(yb));if(l){doc.setFontSize(6);doc.text(lat(l).toUpperCase(),X(91+41*(a+b)/2),Y(yb)-1.8,{align:"center"})}}});
       if(d.repas){T(String(d.repas),X(1577.5),Y(mid)+3.2,9,"center");tr+=d.repas}
       if(d.dec){T(String(d.dec),X(1636.5),Y(mid)+3.2,9,"center");td+=d.dec}
     });
