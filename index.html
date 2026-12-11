@@ -87,7 +87,11 @@ button{font-weight:600}
 @keyframes drive{from{transform:translateX(-580px)}to{transform:translateX(100vw)}}
 @media(max-width:560px){.stage .train{width:420px;right:auto}@keyframes drive{from{transform:translateX(-440px)}to{transform:translateX(100vw)}}}
 @media(prefers-reduced-motion:reduce){.stage .train{animation:none;left:auto;right:0}}
-</style></head><body><header class="hero"><div class="hero-in"><div class="brand"><span class="logo">ONCF</span><span class="tag">Office National des Chemins de Fer</span></div><h1>Graphique hebdomadaire de service</h1><div class="ps">Personnel roulant</div><div class="who" id="who"></div></div><div class="stage"><svg class="train" viewBox="0 0 700 108" aria-hidden="true"><path d="M6 56 H106 V72 L91 86 H21 L6 72Z" fill="#4b5058"/><path d="M10 56 Q31 36 54 44 Q80 30 102 56Z" fill="#d9c9a3"/><path d="M16 64 H96" stroke="#2f343b" stroke-width="2"/><circle cx="28" cy="93" r="6.5" fill="#1b1e22"/><circle cx="42" cy="93" r="6.5" fill="#1b1e22"/><circle cx="70" cy="93" r="6.5" fill="#1b1e22"/><circle cx="84" cy="93" r="6.5" fill="#1b1e22"/><rect x="106" y="80" width="12" height="3" fill="#222"/><path d="M118 56 H218 V72 L203 86 H133 L118 72Z" fill="#4b5058"/><path d="M122 56 Q143 36 166 44 Q192 30 214 56Z" fill="#d9c9a3"/><path d="M128 64 H208" stroke="#2f343b" stroke-width="2"/><circle cx="140" cy="93" r="6.5" fill="#1b1e22"/><circle cx="154" cy="93" r="6.5" fill="#1b1e22"/><circle cx="182" cy="93" r="6.5" fill="#1b1e22"/><circle cx="196" cy="93" r="6.5" fill="#1b1e22"/><rect x="218" y="80" width="12" height="3" fill="#222"/><path d="M230 56 H330 V72 L315 86 H245 L230 72Z" fill="#4b5058"/><path d="M234 56 Q255 36 278 44 Q304 30 326 56Z" fill="#d9c9a3"/><path d="M240 64 H320" stroke="#2f343b" stroke-width="2"/><circle cx="252" cy="93" r="6.5" fill="#1b1e22"/><circle cx="266" cy="93" r="6.5" fill="#1b1e22"/><circle cx="294" cy="93" r="6.5" fill="#1b1e22"/><circle cx="308" cy="93" r="6.5" fill="#1b1e22"/><rect x="330" y="80" width="12" height="3" fill="#222"/><g transform="translate(340,0)">
+.bar2{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:12px}.bar2:empty{display:none}
+.bar2 span{background:rgba(0,0,0,.3);padding:5px 10px;border-radius:999px}
+.bar2 button{padding:5px 11px;font-size:12px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.login{max-width:420px;margin:18px auto}.login input{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:10px}
+</style></head><body><header class="hero"><div class="hero-in"><div class="brand"><span class="logo">ONCF</span><span class="tag">Office National des Chemins de Fer</span></div><div id="bar" class="bar2"></div><h1>Graphique hebdomadaire de service</h1><div class="ps">Personnel roulant</div><div class="who" id="who"></div></div><div class="stage"><svg class="train" viewBox="0 0 700 108" aria-hidden="true"><path d="M6 56 H106 V72 L91 86 H21 L6 72Z" fill="#4b5058"/><path d="M10 56 Q31 36 54 44 Q80 30 102 56Z" fill="#d9c9a3"/><path d="M16 64 H96" stroke="#2f343b" stroke-width="2"/><circle cx="28" cy="93" r="6.5" fill="#1b1e22"/><circle cx="42" cy="93" r="6.5" fill="#1b1e22"/><circle cx="70" cy="93" r="6.5" fill="#1b1e22"/><circle cx="84" cy="93" r="6.5" fill="#1b1e22"/><rect x="106" y="80" width="12" height="3" fill="#222"/><path d="M118 56 H218 V72 L203 86 H133 L118 72Z" fill="#4b5058"/><path d="M122 56 Q143 36 166 44 Q192 30 214 56Z" fill="#d9c9a3"/><path d="M128 64 H208" stroke="#2f343b" stroke-width="2"/><circle cx="140" cy="93" r="6.5" fill="#1b1e22"/><circle cx="154" cy="93" r="6.5" fill="#1b1e22"/><circle cx="182" cy="93" r="6.5" fill="#1b1e22"/><circle cx="196" cy="93" r="6.5" fill="#1b1e22"/><rect x="218" y="80" width="12" height="3" fill="#222"/><path d="M230 56 H330 V72 L315 86 H245 L230 72Z" fill="#4b5058"/><path d="M234 56 Q255 36 278 44 Q304 30 326 56Z" fill="#d9c9a3"/><path d="M240 64 H320" stroke="#2f343b" stroke-width="2"/><circle cx="252" cy="93" r="6.5" fill="#1b1e22"/><circle cx="266" cy="93" r="6.5" fill="#1b1e22"/><circle cx="294" cy="93" r="6.5" fill="#1b1e22"/><circle cx="308" cy="93" r="6.5" fill="#1b1e22"/><rect x="330" y="80" width="12" height="3" fill="#222"/><g transform="translate(340,0)">
 <path d="M10 40 Q10 33 20 32 H336 Q346 33 350 42 L356 68 H4Z" fill="#ececec"/>
 <path d="M4 68 L10 44 Q12 34 24 32 H42 V68Z" fill="#f08a1f"/><path d="M356 68 L350 44 Q348 34 336 32 H318 V68Z" fill="#f08a1f"/>
 <path d="M12 36 Q14 32 22 32 H338 Q346 32 349 38 L350 44 H10Z" fill="#f08a1f"/>
@@ -133,9 +137,139 @@ function onSnap(s){
   render();
 }
 function init(){try{col.onSnapshot(onSnap)}catch(e){fail("Erreur : "+((e&&e.message)||e))}}
+const FIREBASE_CONFIG=null; /* colle ici la configuration Firebase (voir README_FIREBASE.md). Tant que c'est null : mode local, sans login. */
+const LOGIN_DOMAIN="@graphique.oncf";
+const toEmail=l=>String(l||"").trim().toLowerCase().replace(/[^a-z0-9._-]/g,"")+LOGIN_DOMAIN;
+let FB=null,AUID=null,ME=null,ADMIN=false,VIEWING=null,VNAME="",UNSUB=null,AGUNSUB=null;
+const FU="https://www.gstatic.com/firebasejs/10.12.2/";
+const FBR={
+  async init(cfg){
+    const[A,Au,F]=await Promise.all([import(FU+"firebase-app.js"),import(FU+"firebase-auth.js"),import(FU+"firebase-firestore.js")]);
+    this.A=A;this.Au=Au;this.F=F;this.app=A.initializeApp(cfg);this.auth=Au.getAuth(this.app);this.db=F.getFirestore(this.app);
+  },
+  onAuth(cb){return this.Au.onAuthStateChanged(this.auth,u=>cb(u?{uid:u.uid,email:u.email||""}:null))},
+  signIn(e,p){return this.Au.signInWithEmailAndPassword(this.auth,e,p)},
+  signUp(e,p){return this.Au.createUserWithEmailAndPassword(this.auth,e,p)},
+  signOut(){return this.Au.signOut(this.auth)},
+  changePassword(p){return this.Au.updatePassword(this.auth.currentUser,p)},
+  async isAdmin(uid){const s=await this.F.getDoc(this.F.doc(this.db,"admins",uid));return s.exists()},
+  colFor(uid){const F=this.F,db=this.db;return{
+    doc:id=>({set:v=>F.setDoc(F.doc(db,"agents",uid,"data",id),JSON.parse(JSON.stringify(v)))}),
+    onSnapshot:(f,err)=>F.onSnapshot(F.collection(db,"agents",uid,"data"),s=>f({docs:s.docs.map(d=>({id:d.id,data:()=>d.data()}))}),err)}},
+  agents(cb,err){const F=this.F;return F.onSnapshot(F.collection(this.db,"agents"),s=>cb(s.docs.map(d=>({uid:d.id,...d.data()}))),err)},
+  setAgent(uid,v){return this.F.setDoc(this.F.doc(this.db,"agents",uid),v,{merge:true})},
+  async createUser(e,p){const{A,Au}=this;const sec=A.initializeApp(this.app.options,"sec"+Date.now());try{const a=Au.getAuth(sec);const c=await Au.createUserWithEmailAndPassword(a,e,p);const uid=c.user.uid;await Au.signOut(a);return uid}finally{try{await A.deleteApp(sec)}catch(x){}}}
+};
+const authMsg=e=>{const c=(e&&e.code)||"";
+  if(/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c))return "Login ou mot de passe incorrect.";
+  if(/email-already-in-use/.test(c))return "Ce compte existe déjà : connecte-toi.";
+  if(/weak-password/.test(c))return "Mot de passe trop court (6 caractères minimum).";
+  if(/too-many/.test(c))return "Trop d’essais. Réessaie plus tard.";
+  if(/network/.test(c))return "Pas de connexion internet.";
+  if(/permission/.test(c))return "Accès refusé (vérifie les règles Firestore).";
+  return "Erreur : "+(c||(e&&e.message)||e)};
+function stopSession(){if(UNSUB){try{UNSUB()}catch(e){}UNSUB=null}}
+function startSession(uid){
+  stopSession();AUID=uid;periods={};profile=null;cur=null;SEL=null;EDIT=null;editing=false;ready=false;SET={gares:{},trains:[]};
+  col=FB.colFor(uid);$("#app").innerHTML='<p class="mut" style="text-align:center">Chargement…</p>';
+  UNSUB=col.onSnapshot(onSnap,e=>fail(authMsg(e)));
+}
+const touch=()=>{if(FB&&AUID)FB.setAgent(AUID,{updated:Date.now()}).catch(()=>{})};
+const syncSummary=d=>{if(FB&&AUID)FB.setAgent(AUID,{nom:d.nom,prenom:d.prenom,mat:d.mat,etab:d.etab,res:d.res||"",grade:d.grade||"",updated:Date.now()}).catch(()=>{})};
+function setBar(){
+  const b=$("#bar");if(!FB||!ME){b.innerHTML="";return}
+  b.innerHTML=`<span>${esc(ME.email.split("@")[0])}${ADMIN?" · ADMIN":""}</span>${VIEWING?`<span>Agent : ${esc(VNAME)}</span><button id="b_back">← Agents</button>`:""}<button id="b_pw">Mot de passe</button><button id="b_out">Déconnexion</button>`;
+  $("#b_out").onclick=()=>FB.signOut();
+  $("#b_pw").onclick=async()=>{const p=prompt("Nouveau mot de passe (6 caractères minimum) :");if(!p)return;if(p.length<6){alert("Trop court (6 caractères minimum).");return}
+    try{await FB.changePassword(p);alert("Mot de passe modifié.")}catch(e){alert(authMsg(e)+" Si besoin, reconnecte-toi puis réessaie.")}};
+  if($("#b_back"))$("#b_back").onclick=showAdmin;
+}
+function renderLogin(msg){
+  $("#who").textContent="";
+  $("#app").innerHTML=`<div class="card login"><b style="font-size:18px">Connexion</b>
+   <label>Login (matricule)</label><input id="lg_u" autocomplete="username" autocapitalize="off" autocorrect="off">
+   <label>Mot de passe</label><input id="lg_p" type="password" autocomplete="current-password">
+   <p class="err" id="lg_m">${esc(msg||"")}</p>
+   <button class="big" id="lg_go">Se connecter</button>
+   <button class="sec" id="lg_new" style="width:100%;margin-top:8px">Première connexion : créer mon compte</button>
+   <p class="mut">Première connexion : login = ton matricule, mot de passe = ton matricule (tu pourras le changer ensuite avec le bouton « Mot de passe »).</p></div>`;
+  const m=t=>{$("#lg_m").textContent=t};
+  const go=async()=>{
+    const u=$("#lg_u").value.trim(),p=$("#lg_p").value;if(!u||!p)return m("Entre ton login et ton mot de passe.");
+    m("…");
+    try{await FB.signIn(toEmail(u),p)}catch(e){
+      if(p!==p.toUpperCase()){try{await FB.signIn(toEmail(u),p.toUpperCase());return}catch(e2){}}
+      m(authMsg(e))}
+  };
+  $("#lg_go").onclick=go;$("#lg_p").onkeydown=e=>{if(e.key==="Enter")go()};
+  $("#lg_new").onclick=async()=>{
+    const u=$("#lg_u").value.trim(),p=$("#lg_p").value||u;
+    if(!u)return m("Entre ton matricule comme login.");
+    if(u.toLowerCase()==="admin")return m("Ce login est réservé.");
+    if(p.length<6)return m("Mot de passe : 6 caractères minimum (choisis-en un dans la case ci-dessus).");
+    m("…");try{await FB.signUp(toEmail(u),p)}catch(e){m(authMsg(e))}
+  };
+}
+function showAdmin(){
+  VIEWING=null;VNAME="";stopSession();if(AGUNSUB){try{AGUNSUB()}catch(e){}AGUNSUB=null}AUID=null;setBar();
+  $("#who").textContent="Administration";
+  $("#app").innerHTML=`<div class="card"><div class="ft"><b>Agents</b><button class="sec sm" id="ad_new">+ Ajouter un agent</button></div>
+   <input id="ad_q" placeholder="Rechercher (nom, matricule, établissement)" style="width:100%;box-sizing:border-box;margin-top:10px"><div id="ad_list" class="mut">Chargement…</div></div><div id="ad_form"></div>`;
+  let list=[];
+  const draw=()=>{
+    const q=$("#ad_q").value.trim().toLowerCase();
+    const L=list.filter(a=>!q||[a.nom,a.prenom,a.mat,a.etab].join(" ").toLowerCase().includes(q)).sort((a,b)=>String(a.nom||"").localeCompare(String(b.nom||"")));
+    $("#ad_list").innerHTML=L.length?L.map(a=>`<div class="rc" data-u="${esc(a.uid)}"><div class="rm"><b>${esc(a.nom||"(profil vide)")} ${esc(a.prenom||"")}</b> <span class="mut">${esc(a.mat||"")} · ${esc(a.etab||"")}</span><div class="rt">${a.updated?"Dernière activité : "+new Date(a.updated).toLocaleString("fr-FR"):"Aucune activité"}</div></div><div class="ra"><button class="sec sm">Ouvrir</button></div></div>`).join(""):"Aucun agent.";
+    document.querySelectorAll("[data-u]").forEach(c=>c.onclick=()=>openAgent(list.find(x=>x.uid===c.dataset.u)));
+  };
+  AGUNSUB=FB.agents(a=>{list=a;draw()},e=>fail(authMsg(e)));
+  $("#ad_q").oninput=draw;$("#ad_new").onclick=newAgentForm;
+}
+function openAgent(a){
+  if(!a)return;if(AGUNSUB){try{AGUNSUB()}catch(e){}AGUNSUB=null}
+  VIEWING=a.uid;VNAME=`${a.nom||""} ${a.prenom||""} (${a.mat||""})`.trim();setBar();startSession(a.uid);
+}
+function newAgentForm(){
+  $("#ad_form").innerHTML=`<div class="card"><b>Nouvel agent</b><div class="g" style="margin-top:8px">
+   <div><label>Matricule (= login)</label><input id="n_mat"></div><div><label>Nom</label><input id="n_nom"></div><div><label>Prénom</label><input id="n_prenom"></div>
+   <div><label>Établissement</label><input id="n_etab"></div><div><label>Grade</label><input id="n_grade"></div><div><label>Résidence</label><input id="n_res" maxlength="3"></div>
+   <div><label>Début semaine 1</label><input type="date" id="n_cycle" value="${today}"></div></div>
+   <p class="err" id="n_m"></p><button id="n_go">Créer le compte</button></div>`;
+  $("#n_go").onclick=async()=>{
+    const v=id=>$("#n_"+id).value.trim(),m=t=>{$("#n_m").textContent=t};
+    if(!v("mat")||!v("nom")||!v("prenom")||!v("etab")||!v("cycle"))return m("Remplis matricule, nom, prénom, établissement et date.");
+    if(v("mat").toLowerCase()==="admin")return m("Login réservé.");
+    let pw=v("mat");if(pw.length<6)pw=(prompt("Matricule trop court. Mot de passe initial (6 caractères minimum) :")||"");
+    if(pw.length<6)return m("Mot de passe trop court.");
+    try{
+      const uid=await FB.createUser(toEmail(v("mat")),pw);
+      const d={nom:v("nom"),prenom:v("prenom"),mat:v("mat"),etab:v("etab"),grade:v("grade"),res:v("res"),cycle:v("cycle")};
+      await FB.setAgent(uid,{nom:d.nom,prenom:d.prenom,mat:d.mat,etab:d.etab,res:d.res,grade:d.grade,updated:Date.now()});
+      await FB.colFor(uid).doc("profile").set(d);
+      $("#ad_form").innerHTML='<div class="card">Compte créé : login = matricule, mot de passe initial = '+(pw===v("mat")?"matricule":"celui que tu as saisi")+'.</div>';
+    }catch(e){m(authMsg(e))}
+  };
+}
+async function boot(){
+  if(!FIREBASE_CONFIG){init();return}
+  try{
+    FB=(FIREBASE_CONFIG.mock&&window.__FBMOCK)?window.__FBMOCK:FBR;
+    await FB.init(FIREBASE_CONFIG);
+    FB.onAuth(async u=>{
+      ME=u;
+      if(!u){stopSession();if(AGUNSUB){try{AGUNSUB()}catch(e){}AGUNSUB=null}AUID=null;ADMIN=false;VIEWING=null;profile=null;periods={};cur=null;setBar();renderLogin();return}
+      try{ADMIN=await FB.isAdmin(u.uid)}catch(e){ADMIN=false}
+      setBar();if(ADMIN)showAdmin();else startSession(u.uid);
+    });
+  }catch(e){fail("Firebase indisponible : "+((e&&(e.code||e.message))||e))}
+}
+
 function saveFile(name,blob){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
-function backup(){saveFile("sauvegarde_graphique_"+today+".json",new Blob([JSON.stringify(rd())],{type:"application/json"}))}
-function restore(file){const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||typeof o!=="object")throw 0;wr(o);emit();cur=null;alert_("Données restaurées.")}catch(e){alert_("Fichier de sauvegarde invalide.")}};r.readAsText(file)}
+function dataObj(){if(!FB)return rd();const o={};if(profile)o.profile=profile;o.settings=SET;Object.entries(periods).forEach(([k,v])=>{o["p_"+k]=v});return o}
+function backup(){saveFile("sauvegarde_graphique_"+today+".json",new Blob([JSON.stringify(dataObj())],{type:"application/json"}))}
+function restore(file){const r=new FileReader();r.onload=async()=>{try{const o=JSON.parse(r.result);if(!o||typeof o!=="object")throw 0;
+      if(FB){for(const [id,v] of Object.entries(o)){if(id==="profile"||id==="settings"||id.startsWith("p_"))await col.doc(id).set(v)}}else{wr(o);emit()}
+      cur=null;alert_("Données restaurées.")}catch(e){alert_("Fichier de sauvegarde invalide.")}};r.readAsText(file)}
 function render(){
   try{render0()}catch(e){fail("Erreur d’affichage : "+((e&&e.message)||e))}
 }
@@ -154,14 +288,15 @@ const dtm=(d,t)=>toD(d).getTime()+hh(t||"0:0")*36e5;
 const tmS=ms=>{const d=new Date(ms);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
 function resolveAll(){
   const all=[];Object.values(periods).forEach(p=>p.rows.forEach(o=>all.push(o)));
-  const svc=all.filter(o=>!isRepos(o.code)&&o.prise&&o.fin).map(o=>({s:dtm(o.date,o.prise),e:dtm(o.da||(o.fin<o.prise?add(o.date,1):o.date),o.fin)})).sort((a,b)=>a.s-b.s);
+  const svc=all.filter(o=>!isRepos(o.code)&&o.prise&&o.fin).map(o=>({s:dtm(o.date,o.prise),e:dtm(o.da||(o.fin<o.prise?add(o.date,1):o.date),o.fin),g:o.ga||o.gd||""})).sort((a,b)=>a.s-b.s);
   const map=new Map(),seen=new Set();
   all.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(o=>{
-    if(!isRepos(o.code)){map.set(o,isConge(o.code)?{...o,_o:o,gd:"600",ga:"600"}:{...o,_o:o,centre:o.centre==="Mohamedia"?"Mohammedia":o.centre});return}
+    if(!isRepos(o.code)){map.set(o,isConge(o.code)?{...o,_o:o,gd:o.gman&&o.gd?o.gd:"600",ga:o.gman&&o.ga?o.ga:"600"}:{...o,_o:o,centre:o.centre==="Mohamedia"?"Mohammedia":o.centre});return}
     const D0=toD(o.date).getTime(),D1=D0+864e5;
     let prev=null;svc.forEach(x=>{if(x.e<=D1&&D0-x.e<=2*864e5&&(!prev||x.e>prev.e))prev=x});
     const start=prev?prev.e:D0,next=svc.find(x=>x.s>start);
-    const r={...o,_o:o,auto:true,gd:"600",ga:"600",sd:fmt(new Date(start)),prise:tmS(start),da:"",fin:""};
+    const pg=(prev&&prev.g)||"600";
+    const r={...o,_o:o,auto:true,gd:o.gman&&o.gd?o.gd:pg,ga:o.gman&&o.ga?o.ga:pg,sd:fmt(new Date(start)),prise:tmS(start),da:"",fin:""};
     if(next){r.da=fmt(new Date(next.s));r.fin=tmS(next.s)}
     if(seen.has(start))r.dup=true;seen.add(start);
     map.set(o,r);
@@ -292,7 +427,9 @@ function sync(){
   const c=$("#f_code").value.trim().toUpperCase(),dt=$("#f_dt").checked,rp=isRepos(c),cg=isConge(c);
   $("#lib").textContent=codeLib(c);
   $("#times").style.display=(rp||cg)?"none":"";$("#rnote").style.display=(rp||cg)?"block":"none";
-  $("#rnote").textContent=rp?"Repos : début = fin du dernier service, fin = prise du service suivant, gare 600 (automatique). Une seule ligne pour tout le repos.":"Congé : journée entière, gare 600 (automatique).";
+  $("#rnote").textContent=rp?"Repos : début = fin du dernier service, fin = prise du service suivant, gares = gare du service précédent (automatique). Tu peux les modifier dans « Plus de détails ». Une seule ligne pour tout le repos.":"Congé : journée entière, gare 600 par défaut (modifiable dans « Plus de détails »).";
+  $("#f_gd").placeholder=$("#f_ga").placeholder=rp?"auto":cg?"600":"";
+  if((rp||cg)&&window.LASTC!==c)$("#more").open=true;window.LASTC=c;
   $("#gm").style.display=c==="050"?"block":"none";$("#cf").style.display=c==="094"?"block":"none";$("#tr").style.display=(c==="040"||c==="041")?"block":"none";
   if(c==="050"&&!$("#f_gd").value){$("#f_gd").value="600";$("#f_ga").value="600"}
   if(c==="094"&&!$("#f_prise").value&&!$("#f_fin").value){$("#f_prise").value="08:00";$("#f_fin").value="16:00"}
@@ -355,7 +492,7 @@ async function dl(){
     put(profile.mat,[[1069,1104],[1104,1138],[1138,1176],[1176,1213],[1213,1248],[1248,1284]],108,32);
     put(profile.etab,[[549,586],[586,622],[622,655],[655,686]],172,32);
     put(profile.res,[[171,208],[208,245],[245,280]],177,32);
-    txt(String(wk(S.st)),X(1466),Y(172),30);
+    txt(String(wk(S.st)),X(1466),Y(172),30);txt(String(wk(S.st)),X(1466),Y(108),30);
     ch.forEach((r,k)=>{
       const yc=(B[k]+B[k+1])/2,da=r.da||(r.fin&&r.prise&&r.fin<r.prise?add(r.date,1):r.date),d1=toD(r.sd||r.date),d2=toD(da);
       put(ec(r),C.code,yc);put(r.cat,C.cat,yc);put(r.gd,C.gd,yc);
@@ -402,21 +539,21 @@ async function save(){
   if(code==="094"&&!r.centre){$("#msg").textContent="Code 094 : choisis le centre de formation (Casa / Mohammedia).";return}
   if(code==="050"&&!r.prise){$("#msg").textContent="Code 050 : choisis la vacation (matinée / soirée / nuit).";return}
   r.train=(code==="040"||code==="041")?v("train"):"";
-  if(isRepos(code)||isConge(code)){r.prise="";r.fin="";r.da="";r.gd="600";r.ga="600"}
+  if(isRepos(code)||isConge(code)){r.prise="";r.fin="";r.da="";r.gman=!!(r.gd||r.ga);if(r.gman){r.gd=r.gd||r.ga;r.ga=r.ga||r.gd}else{r.gd="";r.ga=""}}
   else if(r.prise&&r.fin&&!r.da&&r.fin<r.prise)r.da=add(r.date,1);
   const rows=[...((periods[cur]||{}).rows||[])];
   const k=EDIT?rows.indexOf(EDIT):-1;
   if(k>=0)rows[k]=r;else rows.push(r);
   if(r.train&&!trainsList().includes(r.train))setSet({...SET,trains:[...(SET.trains||[]),r.train]});
   EDIT=null;
-  try{await col.doc("p_"+cur).set({start:cur,rows})}catch(e){$("#msg").textContent="Échec de l’enregistrement."}
+  try{await col.doc("p_"+cur).set({start:cur,rows});touch()}catch(e){$("#msg").textContent="Échec de l’enregistrement."}
 }
 async function del(i){
   const o=VIEW[i]&&VIEW[i]._o;if(!o)return;
   if(!confirm("Supprimer cette ligne ?"))return;
   const rows=[...((periods[cur]||{}).rows||[])].filter(x=>x!==o);
   if(EDIT===o)EDIT=null;
-  try{await col.doc("p_"+cur).set({start:cur,rows})}catch(e){}
+  try{await col.doc("p_"+cur).set({start:cur,rows});touch()}catch(e){}
 }
 
 function renderProfile(){
@@ -435,9 +572,9 @@ function renderProfile(){
     const v=id=>$("#p_"+id).value.trim();
     if(!v("nom")||!v("prenom")||!v("mat")||!v("etab")||!v("cycle")){$("#msg").textContent="Remplis tous les champs obligatoires.";return}
     const d={nom:v("nom"),prenom:v("prenom"),mat:v("mat"),etab:v("etab"),grade:v("grade"),res:v("res"),cycle:v("cycle")};
-    try{cur=null;editing=false;await col.doc("profile").set(d)}catch(e){$("#msg").textContent="Échec de l’enregistrement."}
+    try{cur=null;editing=false;await col.doc("profile").set(d);syncSummary(d)}catch(e){$("#msg").textContent="Échec de l’enregistrement."}
   };
   if(profile)$("#pc").onclick=()=>{editing=false;render()};
 }
-init();
+boot();
 </script></body></html>
