@@ -134,6 +134,15 @@ details summary{color:var(--or)}
 .pdfrow button{padding:14px 8px;font-size:15px;border-radius:14px}
 .stage .train{filter:drop-shadow(0 3px 3px rgba(11,42,79,.3))}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip.on{background:var(--or);border-color:var(--or)}}
+@media(max-width:700px){
+ .scroll{overflow:visible}
+ .graph{min-width:0;width:100%}
+ .hd,.rw{grid-template-columns:46px 1fr}
+ .hd div:first-child,.rw .d{font-size:10px;padding:2px 3px;line-height:1.15}
+ .hrs{font-size:9px}.hrs div:nth-child(odd){visibility:hidden}
+ .bl{font-size:8.5px;top:4px}.bl.c{font-size:10px;letter-spacing:.3px;top:17px}
+ .bar{height:8px;top:29px}
+}
 </style></head><body><header class="hero"><div class="hero-in"><div class="brand"><span class="logo">ONCF</span><span class="tag">Office National des Chemins de Fer</span></div><div id="bar" class="bar2"></div><h1>Graphique hebdomadaire de service</h1><div class="ps">Personnel roulant</div><div class="who" id="who"></div></div><div class="stage"><svg class="train" viewBox="0 0 700 108" aria-hidden="true"><path d="M6 56 H106 V72 L91 86 H21 L6 72Z" fill="#4b5058"/><path d="M10 56 Q31 36 54 44 Q80 30 102 56Z" fill="#d9c9a3"/><path d="M16 64 H96" stroke="#2f343b" stroke-width="2"/><circle cx="28" cy="93" r="6.5" fill="#1b1e22"/><circle cx="42" cy="93" r="6.5" fill="#1b1e22"/><circle cx="70" cy="93" r="6.5" fill="#1b1e22"/><circle cx="84" cy="93" r="6.5" fill="#1b1e22"/><rect x="106" y="80" width="12" height="3" fill="#222"/><path d="M118 56 H218 V72 L203 86 H133 L118 72Z" fill="#4b5058"/><path d="M122 56 Q143 36 166 44 Q192 30 214 56Z" fill="#d9c9a3"/><path d="M128 64 H208" stroke="#2f343b" stroke-width="2"/><circle cx="140" cy="93" r="6.5" fill="#1b1e22"/><circle cx="154" cy="93" r="6.5" fill="#1b1e22"/><circle cx="182" cy="93" r="6.5" fill="#1b1e22"/><circle cx="196" cy="93" r="6.5" fill="#1b1e22"/><rect x="218" y="80" width="12" height="3" fill="#222"/><path d="M230 56 H330 V72 L315 86 H245 L230 72Z" fill="#4b5058"/><path d="M234 56 Q255 36 278 44 Q304 30 326 56Z" fill="#d9c9a3"/><path d="M240 64 H320" stroke="#2f343b" stroke-width="2"/><circle cx="252" cy="93" r="6.5" fill="#1b1e22"/><circle cx="266" cy="93" r="6.5" fill="#1b1e22"/><circle cx="294" cy="93" r="6.5" fill="#1b1e22"/><circle cx="308" cy="93" r="6.5" fill="#1b1e22"/><rect x="330" y="80" width="12" height="3" fill="#222"/><g transform="translate(340,0)">
 <path d="M10 40 Q10 33 20 32 H336 Q346 33 350 42 L356 68 H4Z" fill="#ececec"/>
 <path d="M4 68 L10 44 Q12 34 24 32 H42 V68Z" fill="#f08a1f"/><path d="M356 68 L350 44 Q348 34 336 32 H318 V68Z" fill="#f08a1f"/>
