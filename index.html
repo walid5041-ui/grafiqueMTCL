@@ -334,7 +334,10 @@ const trainsList=()=>[...PRESET_TR,...(SET.trains||[]).filter(t=>!PRESET_TR.incl
 const garCode=n=>n==="JORF"?"600":n==="Mohammedia"?"217":((SET.gares||{})[n]||"");
 const setSet=v=>{SET=v;const o=rd();o.settings=v;wr(o)};
 const vacOf=r=>({"06:00|14:00":"Matinée","14:00|22:00":"Soirée","22:00|06:00":"Nuit"})[r.prise+"|"+r.fin]||"";
-const lab=r=>(r.code==="050"||r.code==="055")?vacOf(r):(r.code==="094"?("Cours"+(r.centre?" "+r.centre:"")):(r.train||""));
+const autoLab=r=>(r.code==="050"||r.code==="055")?vacOf(r):(r.code==="094"?("Cours"+(r.centre?" "+r.centre:"")):(r.train||""));
+const lab=r=>(r.lbl&&String(r.lbl).trim())||autoLab(r);
+const LBL_PRESET=["REPOS","CONGÉ","MATINÉE","SOIRÉE","NUIT","MANŒUVRE","ESSAI","RÉSERVE","COURS CASA","COURS MOHAMMEDIA","8208","8210-6207","6207-8207","8213"];
+const lblList=()=>[...new Set([...LBL_PRESET,...(SET.labels||[])])];
 const isRepos=c=>REPOS.includes(String(c||"").trim());
 const dtm=(d,t)=>toD(d).getTime()+hh(t||"0:0")*36e5;
 const tmS=ms=>{const d=new Date(ms);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
@@ -369,8 +372,9 @@ function restLab(day){
     if(r.auto){
       const st=dtm(r.sd,r.prise),en=r.fin?dtm(r.da,r.fin):Math.max(toD(r.sd).getTime(),toD(r.date).getTime())+864e5;
       const a=Math.max(st,D0),b=Math.min(en,D1);
-      if(b-a>=1.5*36e5)out.push({a:(a-D0)/36e5,b:(b-D0)/36e5,t:"REPOS",r});
-    }else if(isConge(r.code)&&r.date===day)out.push({a:0,b:24,t:"CONGÉ",r});
+      if(b-a>=1.5*36e5)out.push({a:(a-D0)/36e5,b:(b-D0)/36e5,t:r.lbl||"REPOS",r});
+    }else if(isConge(r.code)&&r.date===day)out.push({a:0,b:24,t:r.lbl||"CONGÉ",r});
+    else if(!isConge(r.code)&&!isRepos(r.code)&&!r.prise&&!r.fin&&r.date===day&&(r.lbl||r.code))out.push({a:0,b:24,t:r.lbl||r.code,r});
   });
   return out;
 }
@@ -404,7 +408,7 @@ function render0(){
     if(same&&b>=a)put(r.date,a,b);else{put(r.date,a,24);put(r.da||add(r.date,1),0,b)}
   });
   let g='<div class="hd"><div>Dates</div><div class="hrs">'+[...Array(24)].map((_,i)=>`<div>${i+1}</div>`).join("")+'</div></div>';
-  days.forEach(d=>{g+=`<div class="rw"><div class="d">${fr(d)}</div><div class="cells">${(bars[d]||[]).map(([x,y,l])=>`<div class="bar" style="left:${x/24*100}%;width:${(y-x)/24*100}%"></div>${l?`<div class="bl" style="left:${(x+y)/2/24*100}%">${esc(l)}</div>`:""}`).join("")}${restLab(d).map(q=>`<div class="bl c" style="left:${(q.a+q.b)/2/24*100}%">${q.t}</div>`).join("")}</div></div>`});
+  days.forEach(d=>{g+=`<div class="rw"><div class="d">${fr(d)}</div><div class="cells">${(bars[d]||[]).map(([x,y,l])=>`<div class="bar" style="left:${x/24*100}%;width:${(y-x)/24*100}%"></div>${l?`<div class="bl" style="left:${(x+y)/2/24*100}%">${esc(l)}</div>`:""}`).join("")}${restLab(d).map(q=>`<div class="bl c" style="left:${(q.a+q.b)/2/24*100}%">${esc(q.t)}</div>`).join("")}</div></div>`});
   const quick=[["000","Repos"],["050","Manœuvre"],["040","Ligne"],["094","Cours"],["028","Réserve"],["010","Congé"]];
   const wd=d=>toD(d).toLocaleDateString("fr-FR",{weekday:"short"}).replace(".","");
   $("#app").innerHTML=`
@@ -429,6 +433,7 @@ function render0(){
    <div id="tr" style="display:none"><label>N° du train</label><div class="chips">${trainsList().map(t=>`<button type="button" class="chip q" data-t="${t}"><b>${t}</b></button>`).join("")}</div><input id="f_train" placeholder="ou écris le n° (ex. 8208)" value="${esc(o.train)}" style="margin-top:6px"></div>
    <div id="times" class="g2"><div><label>Prise de service</label><input type="time" id="f_prise" value="${esc(o.prise)}"></div><div><label>Fin de service</label><input type="time" id="f_fin" value="${esc(o.fin)}"></div></div>
    <p class="mut" id="rnote" style="display:none"></p>
+   <div><label>Texte écrit sur le graphique <span class="mut">(modifiable)</span></label><input id="f_lbl" list="lbls" maxlength="30" placeholder="auto" value="${esc(o.lbl)}"><datalist id="lbls">${lblList().map(x=>`<option value="${esc(x)}">`).join("")}</datalist></div>
    <details id="more" ${(o.cat||o.gd||o.ga||o.h||o.m||o.i||o.da)?"open":""}><summary>Plus de détails (gares, conduite…)</summary>
     <div class="g2" style="margin-top:8px">
      <div><label>Catégorie train</label><input id="f_cat" maxlength="2" value="${esc(o.cat)}"></div>
@@ -443,7 +448,7 @@ function render0(){
   </div>
   <div class="scroll"><div class="graph">${g}</div></div>
   <div class="card list"><b>Services de la semaine ${wk(cur)}</b>
-   ${rows.length?rows.map((r,i)=>`<div class="rc${r.auto?" auto":""}" data-e="${i}"><div class="rd">${fr(r.sd||r.date)}</div><div class="rm"><b>${esc(ec(r))}</b> <span class="mut">${esc(codeLib(r.code))}</span><div class="rt">${r.prise?esc(r.prise)+" → "+(r.fin?esc(r.fin):"…"):""}${r.da&&r.da!==(r.sd||r.date)?" ("+fr(r.da)+")":""}${r.train?" · train "+esc(r.train):""}${r.centre?" · centre "+esc(r.centre):""}${r.auto?" · auto":""}</div></div><div class="ra"><button class="sec sm" data-e="${i}" aria-label="Modifier">✎</button><button class="sec sm" data-del="${i}" aria-label="Supprimer">×</button></div></div>`).join(""):'<p class="mut">Aucune ligne pour cette semaine. Choisis un jour et un code ci-dessus.</p>'}
+   ${rows.length?rows.map((r,i)=>`<div class="rc${r.auto?" auto":""}" data-e="${i}"><div class="rd">${fr(r.sd||r.date)}</div><div class="rm"><b>${esc(ec(r))}</b> <span class="mut">${esc(codeLib(r.code))}</span><div class="rt">${r.prise?esc(r.prise)+" → "+(r.fin?esc(r.fin):"…"):""}${r.da&&r.da!==(r.sd||r.date)?" ("+fr(r.da)+")":""}${r.train?" · train "+esc(r.train):""}${r.centre?" · centre "+esc(r.centre):""}${r.lbl?" · « "+esc(r.lbl)+" »":""}${r.auto?" · auto":""}</div></div><div class="ra"><button class="sec sm" data-e="${i}" aria-label="Modifier">✎</button><button class="sec sm" data-del="${i}" aria-label="Supprimer">×</button></div></div>`).join(""):'<p class="mut">Aucune ligne pour cette semaine. Choisis un jour et un code ci-dessus.</p>'}
   </div>`;
   const go=p=>{cur=p;SEL=null;EDIT=null;render()};
   $("#per").onchange=e=>go(e.target.value);
@@ -470,7 +475,13 @@ function render0(){
     $("#f_gd").value=c;$("#f_ga").value=c;markVac()});
   sync();markVac();
 }
+function autoPH(){
+  const t={code:$("#f_code").value.trim(),train:$("#f_train").value.trim(),prise:$("#f_prise").value,fin:$("#f_fin").value,centre:$("#f_centre").value};
+  const rp=isRepos(t.code),cg=isConge(t.code);
+  $("#f_lbl").placeholder="auto : "+(rp?"REPOS":cg?"CONGÉ":(autoLab(t)||"(rien)"));
+}
 function markVac(){
+  autoPH();
   const ce=$("#f_centre").value;document.querySelectorAll("[data-cf]").forEach(b=>b.classList.toggle("vsel",b.dataset.cf===ce));
   const t=$("#f_train").value.trim();document.querySelectorAll("[data-t]").forEach(b=>b.classList.toggle("vsel",b.dataset.t===t));
   const g=$("#f_gd").value.trim();document.querySelectorAll("[data-g]").forEach(b=>b.classList.toggle("vsel",!!g&&garCode(b.dataset.g)===g));
@@ -644,6 +655,8 @@ async function save(){
   const code=v("code");
   if(!SEL||!code){$("#msg").textContent="Choisis un jour et un code service.";return}
   const r={date:SEL,code,dt:$("#f_dt").checked,cat:v("cat"),gd:v("gd"),prise:v("prise"),da:v("da"),fin:v("fin"),ga:v("ga"),h:v("h"),m:v("m"),i:v("i")};
+  r.lbl=v("lbl");
+  if(r.lbl&&!lblList().includes(r.lbl))setSet({...SET,labels:[...(SET.labels||[]),r.lbl]});
   r.centre=code==="094"?v("centre"):"";
   if(code==="094"&&!r.centre){$("#msg").textContent="Code 094 : choisis le centre de formation (Casa / Mohammedia).";return}
   if(code==="050"&&!r.prise){$("#msg").textContent="Code 050 : choisis la vacation (matinée / soirée / nuit).";return}
